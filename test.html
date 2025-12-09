@@ -1,0 +1,188 @@
+<!-- test.html - Test Couchbase connection tanpa backend -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Couchbase Connection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        .status {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .log {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+            margin: 20px 0;
+        }
+        .log-line {
+            margin: 3px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Couchbase Connection</h1>
+        
+        <div id="status" class="status info">
+            ⏳ Initializing...
+        </div>
+
+        <div>
+            <button onclick="testConnection()">🔌 Test Connection</button>
+            <button onclick="testQuery()">📊 Test Query</button>
+            <button onclick="testInsert()">➕ Test Insert</button>
+            <button onclick="clearLog()">🗑️ Clear Log</button>
+        </div>
+
+        <div class="log" id="log"></div>
+    </div>
+
+    <script src="js/api-connector-simple.js"></script>
+    <script>
+        function log(message) {
+            const logEl = document.getElementById('log');
+            const line = document.createElement('div');
+            line.className = 'log-line';
+            line.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logEl.appendChild(line);
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+
+        function setStatus(message, type = 'info') {
+            const el = document.getElementById('status');
+            el.textContent = message;
+            el.className = `status ${type}`;
+        }
+
+        function clearLog() {
+            document.getElementById('log').innerHTML = '';
+        }
+
+        async function testConnection() {
+            try {
+                log('Testing Couchbase connection...');
+                setStatus('⏳ Testing...', 'info');
+                
+                const result = await api.checkHealth();
+                
+                if (result.status === 'ok') {
+                    log('✅ Connection successful!');
+                    setStatus('✅ Connected to Couchbase!', 'success');
+                } else {
+                    log('❌ Connection failed: ' + result.error);
+                    setStatus('❌ Connection failed', 'error');
+                }
+            } catch (error) {
+                log('❌ Error: ' + error.message);
+                setStatus('❌ Error: ' + error.message, 'error');
+            }
+        }
+
+        async function testQuery() {
+            try {
+                log('Testing N1QL query...');
+                setStatus('⏳ Querying...', 'info');
+                
+                const students = await api.getStudents();
+                
+                log(`✅ Query successful! Found ${students.length} students`);
+                students.forEach(student => {
+                    log(`  • ${student.name} (${student.nis})`);
+                });
+                
+                setStatus(`✅ Query successful! Found ${students.length} students`, 'success');
+            } catch (error) {
+                log('❌ Query error: ' + error.message);
+                setStatus('❌ Query failed', 'error');
+            }
+        }
+
+        async function testInsert() {
+            try {
+                const testData = {
+                    nis: 'TEST_' + Date.now(),
+                    name: 'Test Student ' + Date.now(),
+                    class: 'X IPA 1',
+                    email: 'test@example.com',
+                    phone: '08123456789'
+                };
+
+                log('Testing insert with data: ' + JSON.stringify(testData));
+                setStatus('⏳ Inserting...', 'info');
+                
+                const result = await api.addStudent(testData);
+                
+                log('✅ Insert successful!');
+                log('Result: ' + JSON.stringify(result));
+                setStatus('✅ Insert successful!', 'success');
+            } catch (error) {
+                log('❌ Insert error: ' + error.message);
+                setStatus('❌ Insert failed', 'error');
+            }
+        }
+
+        // Initialize on load
+        window.addEventListener('load', () => {
+            log('✅ API initialized');
+            log('Host: ' + api.host);
+            log('Bucket: ' + api.bucket);
+            setStatus('✅ Ready to test!', 'success');
+        });
+    </script>
+</body>
+</html>

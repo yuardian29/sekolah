@@ -1,0 +1,215 @@
+-- SQL/N1QL IMPORT DATA SCRIPT FOR COUCHBASE CAPELLA
+-- Gunakan script ini untuk insert data initial ke database
+
+-- ============================================================
+-- 1. INSERT STUDENTS DATA
+-- ============================================================
+
+INSERT INTO school_management (KEY, VALUE) VALUES
+(
+  "student_0001",
+  {
+    "type": "student",
+    "nisn": "0001",
+    "name": "Budi Santoso",
+    "email": "budi@school.com",
+    "phone": "087123456789",
+    "classRoom": "X-1",
+    "password": "password123",
+    "status": "active",
+    "createdAt": "2025-12-08T10:00:00Z",
+    "updatedAt": "2025-12-08T10:00:00Z"
+  }
+),
+(
+  "student_0002",
+  {
+    "type": "student",
+    "nisn": "0002",
+    "name": "Siti Nurhaliza",
+    "email": "siti@school.com",
+    "phone": "087234567890",
+    "classRoom": "X-2",
+    "password": "password123",
+    "status": "active",
+    "createdAt": "2025-12-08T10:00:00Z",
+    "updatedAt": "2025-12-08T10:00:00Z"
+  }
+),
+(
+  "student_0003",
+  {
+    "type": "student",
+    "nisn": "0003",
+    "name": "Ahmad Rizki",
+    "email": "ahmad@school.com",
+    "phone": "087345678901",
+    "classRoom": "X-1",
+    "password": "password123",
+    "status": "active",
+    "createdAt": "2025-12-08T10:00:00Z",
+    "updatedAt": "2025-12-08T10:00:00Z"
+  }
+);
+
+
+-- ============================================================
+-- 2. INSERT TEACHERS DATA
+-- ============================================================
+
+INSERT INTO school_management (KEY, VALUE) VALUES
+(
+  "teacher_001",
+  {
+    "type": "teacher",
+    "nip": "123456789",
+    "name": "Ibu Guru Matematika",
+    "email": "guru.math@school.com",
+    "phone": "087123456789",
+    "subject": "Matematika",
+    "password": "guru123",
+    "status": "active",
+    "createdAt": "2025-12-08T10:00:00Z",
+    "updatedAt": "2025-12-08T10:00:00Z"
+  }
+),
+(
+  "teacher_002",
+  {
+    "type": "teacher",
+    "nip": "987654321",
+    "name": "Pak Guru Bahasa",
+    "email": "guru.bahasa@school.com",
+    "phone": "087234567890",
+    "subject": "Bahasa Indonesia",
+    "password": "guru123",
+    "status": "active",
+    "createdAt": "2025-12-08T10:00:00Z",
+    "updatedAt": "2025-12-08T10:00:00Z"
+  }
+);
+
+
+-- ============================================================
+-- 3. INSERT ADMIN USER
+-- ============================================================
+
+INSERT INTO school_management (KEY, VALUE) VALUES
+(
+  "admin_001",
+  {
+    "type": "admin",
+    "username": "admin",
+    "name": "Administrator Sekolah",
+    "email": "admin@school.com",
+    "password": "admin123",
+    "role": "admin",
+    "status": "active",
+    "createdAt": "2025-12-08T10:00:00Z",
+    "updatedAt": "2025-12-08T10:00:00Z"
+  }
+);
+
+
+-- ============================================================
+-- 4. INSERT CLASSES DATA
+-- ============================================================
+
+INSERT INTO school_management (KEY, VALUE) VALUES
+(
+  "class_X1",
+  {
+    "type": "class",
+    "code": "X-1",
+    "name": "Kelas X IPA 1",
+    "majorCode": "IPA",
+    "capacity": 40,
+    "currentStudents": 35,
+    "status": "active",
+    "createdAt": "2025-12-08T10:00:00Z",
+    "updatedAt": "2025-12-08T10:00:00Z"
+  }
+),
+(
+  "class_X2",
+  {
+    "type": "class",
+    "code": "X-2",
+    "name": "Kelas X IPA 2",
+    "majorCode": "IPA",
+    "capacity": 40,
+    "currentStudents": 38,
+    "status": "active",
+    "createdAt": "2025-12-08T10:00:00Z",
+    "updatedAt": "2025-12-08T10:00:00Z"
+  }
+);
+
+
+-- ============================================================
+-- 5. INSERT SUBJECTS DATA
+-- ============================================================
+
+INSERT INTO school_management (KEY, VALUE) VALUES
+(
+  "subject_001",
+  {
+    "type": "subject",
+    "code": "MTH",
+    "name": "Matematika",
+    "credit": 4,
+    "description": "Pelajaran Matematika",
+    "status": "active",
+    "createdAt": "2025-12-08T10:00:00Z"
+  }
+),
+(
+  "subject_002",
+  {
+    "type": "subject",
+    "code": "BHS",
+    "name": "Bahasa Indonesia",
+    "credit": 3,
+    "description": "Pelajaran Bahasa Indonesia",
+    "status": "active",
+    "createdAt": "2025-12-08T10:00:00Z"
+  }
+),
+(
+  "subject_003",
+  {
+    "type": "subject",
+    "code": "FIS",
+    "name": "Fisika",
+    "credit": 4,
+    "description": "Pelajaran Fisika",
+    "status": "active",
+    "createdAt": "2025-12-08T10:00:00Z"
+  }
+);
+
+
+-- ============================================================
+-- VERIFICATION QUERIES
+-- ============================================================
+
+-- Lihat semua students
+SELECT * FROM school_management WHERE type = "student";
+
+-- Lihat semua teachers
+SELECT * FROM school_management WHERE type = "teacher";
+
+-- Lihat admin
+SELECT * FROM school_management WHERE type = "admin";
+
+-- Lihat classes
+SELECT * FROM school_management WHERE type = "class";
+
+-- Lihat subjects
+SELECT * FROM school_management WHERE type = "subject";
+
+-- Count total documents
+SELECT COUNT(*) as total FROM school_management;
+
+-- Count by type
+SELECT type, COUNT(*) as count FROM school_management GROUP BY type;
