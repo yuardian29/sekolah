@@ -4,9 +4,9 @@
   "description": "Aplikasi web komprehensif untuk manajemen informasi sekolah dengan tiga role pengguna: Siswa, Guru, dan Admin Tata Usaha.",
   "main": "index.js",
   "scripts": {
-    "build": "node build.js",
+    "build": "echo 'No build step'",
     "install-app": "node install.js",
-    "start": "node server.js",
+    "start": "node server-neon.js",
     "start-neon": "node server-neon.js",
     "test": "echo \"Error: no test specified\" && exit 1",
     "import-data": "node import-data-capella.js",
